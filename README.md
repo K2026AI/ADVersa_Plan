@@ -213,10 +213,6 @@ The pinned simulator package set includes NumPy 2.x with an upstream nuscenes-de
 
 Each public scene directory needs `scene.pth` and `ground_param.pkl`; each `3DRealCar/<asset_id>/` needs `gs.pth` and `wlh.json`. NuScenes needs the trajdata map/scene cache at `$DATA_ROOT/HugSim/nusc_map_cache/nusc_trainval` (`HD_MAP_PATH` overrides the cache root).
 
-HUGSIM uses the same planner with a separate simulator adapter. Its reflection profile is `threshold` / `base_greedy`, `RCP_GATE_MIN_RISE=3.2`, with settings in `configs/hugsim_reflection.json`; NAVSIM's `GATE_MIN_RISE` does not affect it. Adaptation resets per episode. `GPU_IDS=0 EXPECT_GPUS=1` selects one GPU; `SUITE_ROOT` selects the output directory. Resume requires the same protocol.
-
-The released suite evaluates **435 of 436 definitions**: it explicitly excludes Waymo `scene-140045460035-hard-00.yaml` because upstream `start_velo=1R` is nonnumeric. This coverage differs from the paper's stated 436-scenario protocol. `plan` lists scenarios, `check` verifies dependencies/assets, and `report` summarizes saved results.
-
 </details>
 
 ## Repository Structure
