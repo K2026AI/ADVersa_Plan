@@ -10,8 +10,6 @@ Learning defensive driving from synthetic failures can miss real-world crash cau
 
 This repository releases **inference code, checkpoints, and evaluation for NAVSIM v1/v2, NAVSIM Hard, and HUGSIM**. 
 
-**Contents:** [Method](#method) · [Qualitative Results](#qualitative-results) · [Results](#results) · [Model Zoo](#model-zoo) · [Installation](#installation) · [Data Preparation](#data-preparation) · [Evaluation](#evaluation) · [Repository Structure](#repository-structure)
-
 ## Method
 
 ![ADVersa-Plan framework, Figure 2 of the paper](media/method.png)
