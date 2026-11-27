@@ -1,0 +1,23 @@
+_target_: navsim.common.dataclasses.SceneFilter
+_convert_: 'all'
+
+num_history_frames: 4
+num_future_frames: 10
+frame_interval: 1
+has_route: true
+
+max_scenes: null
+log_names:
+  - '2021.05.12.19.36.12_veh-35_00005_00204'
+  - '2021.05.12.19.36.12_veh-35_00215_00405'
+  - '2021.05.12.19.36.12_veh-35_00416_00557'
+  - '2021.05.12.19.36.12_veh-35_00568_01168'
+  - '2021.05.12.19.36.12_veh-35_01179_01278'
+  - '2021.05.12.19.36.12_veh-35_01400_01643'
+tokens:
+  - '0a678d2136b35b56'
+  - '26a52620df02526b'
+  - '006feb5cb5995c6f'
+  - '015ba0df9e3859fe'
+  - '094fc4838b395f71'
+  - '03873e9100c457fc'

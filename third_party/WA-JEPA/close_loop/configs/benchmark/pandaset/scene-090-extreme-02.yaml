@@ -1,0 +1,71 @@
+mode: extreme_02
+plan_list:
+- - 0.0
+  - 20.0
+  - 0.12
+  - 3.14
+  - 2.0
+  - "2024_07_02_14_25_45"
+  - ConstantPlanner
+  - {}
+- - 0.0
+  - 60.0
+  - 0.12
+  - 3.14
+  - 2.0
+  - "2024_07_02_14_58_12"
+  - ConstantPlanner
+  - {}
+- - -2.5
+  - 37.0
+  - 0.12
+  - 3.14
+  - 2.0
+  - "2024_06_04_15_45_41"
+  - ConstantPlanner
+  - {}
+- - 2
+  - 31.0
+  - 0.12
+  - 3.14
+  - 2.0
+  - "2024_07_01_17_26_25"
+  - ConstantPlanner
+  - {}
+- - -2.5
+  - 70.0
+  - 0.12
+  - 3.14
+  - 2.0
+  - "2024_07_05_10_41_03"
+  - ConstantPlanner
+  - {}
+- - 2
+  - 48.0
+  - 0.12
+  - 3.14
+  - 2.0
+  - "2024_07_02_14_20_29"
+  - ConstantPlanner
+  - {}
+iteration: 30000
+sh_degree: 1
+load_HD_map: false
+white_background: false
+data_device: cpu
+data_type: pandaset
+start_euler:
+- 0.0
+- 0.0
+- 0.0
+start_ab:
+- 0.0
+- 0.0
+start_velo: 1
+start_steer: 0
+target: 60
+scene_name: 090
+affine: false
+quiet: false
+ignore_dynamic: false
+unicycle: false

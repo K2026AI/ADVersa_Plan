@@ -1,0 +1,40 @@
+_target_: arbwam.stage2.planner.risk_agent.RiskDriveJEPARerankAgent
+_convert_: 'all'
+
+trajectory_sampling:
+  _target_: nuplan.planning.simulation.trajectory.trajectory_sampling.TrajectorySampling
+  _convert_: 'all'
+  time_horizon: 4
+  interval_length: 0.5
+checkpoint_path: null
+pretrain_pt_path: null
+image_architecture: 'vit_large'
+tf_d_model: 256
+tf_d_ffn: 1024
+tf_num_layers: 3
+tf_num_head: 8
+tf_dropout: 0.0
+lr: 1e-4
+front_only: true
+num_keyval: 129
+freeze_encoder: false
+double_image: true
+
+stage1_ckpt: null
+tau_alpha: 1.0
+rerank_selector: "rule"
+rerank_log_path: null
+rerank_candidate_mode: "all"
+rerank_min_rise: 0.8
+rerank_min_risk_weight: 0.0
+rerank_min_score_gain: 0.0
+rerank_min_avoid_gain: 0.0
+rerank_null_bias: 0.0
+rerank_future_weight: 1.0
+rerank_prior_weight: 0.45
+rerank_progress_weight: 0.25
+rerank_smooth_weight: 0.08
+rerank_max_mean_shift: 2.5
+rerank_max_final_shift: 4.0
+rerank_min_progress_ratio: 0.75
+rerank_max_progress_ratio: 1.25

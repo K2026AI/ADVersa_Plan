@@ -1,0 +1,40 @@
+mode: extreme_00
+plan_list:
+- - 3.3
+  - 50.0
+  - 0.07
+  - 3.141592653589793
+  - 3.0
+  - "2024_07_05_10_56_50"
+  - AttackPlanner
+  - pred_steps: 20
+    ATTACK_FREQ: 6
+- - -2.0
+  - 7.0
+  - -0.22999999999999998
+  - 3.14
+  - 0
+  - "2024_07_02_15_41_49"
+  - ConstantPlanner
+  - {}
+iteration: 30000
+sh_degree: 3
+load_HD_map: false
+white_background: false
+data_device: cpu
+data_type: kitti360
+start_euler:
+- 0.0
+- 0.0
+- 0.0
+start_ab:
+- 0.0
+- 0.0
+start_velo: 1
+start_steer: 0
+target: 60
+scene_name: '0000_250_450'
+affine: false
+quiet: false
+ignore_dynamic: false
+unicycle: false

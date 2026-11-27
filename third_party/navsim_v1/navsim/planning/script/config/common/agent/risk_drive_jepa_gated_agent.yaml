@@ -1,0 +1,36 @@
+_target_: arbwam.stage2.planner.risk_agent.RiskDriveJEPAGatedAgent
+_convert_: 'all'
+
+trajectory_sampling:
+  _target_: nuplan.planning.simulation.trajectory.trajectory_sampling.TrajectorySampling
+  _convert_: 'all'
+  time_horizon: 4
+  interval_length: 0.5
+checkpoint_path: null
+pretrain_pt_path: null
+image_architecture: 'vit_large'
+tf_d_model: 256
+tf_d_ffn: 1024
+tf_num_layers: 3
+tf_num_head: 8
+tf_dropout: 0.0
+lr: 1e-4
+front_only: true
+num_keyval: 129
+freeze_encoder: false
+double_image: true
+
+stage1_ckpt: null
+tau_alpha: 1.0
+gate_min_rise: 3.2
+gate_min_future_peak: null
+gate_allowed_sources: "qwen,qwen_retry"
+gate_max_null_avoid: 0.05
+gate_max_null_clearance: 0.75
+gate_max_t_violation: 2.5
+gate_max_mean_shift: 3.0
+gate_max_final_shift: 5.0
+gate_min_progress_ratio: 0.75
+gate_min_speed: 0.0
+gate_min_qwen_confidence: null
+gate_log_path: null

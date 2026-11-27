@@ -1,0 +1,38 @@
+# Deployment ablation: never generate or inject Stage-1 risk memory.
+# The unused Stage-1 fields are retained so the generic evaluator can use the
+# same command shape as gated agents; the plain DiT agent discards them.
+_target_: arbwam.stage2.planner.risk_dit_agent.RiskDriveJEPADiTAgent
+_convert_: 'all'
+
+trajectory_sampling:
+  _target_: nuplan.planning.simulation.trajectory.trajectory_sampling.TrajectorySampling
+  _convert_: 'all'
+  time_horizon: 4
+  interval_length: 0.5
+checkpoint_path: null
+pretrain_pt_path: null
+image_architecture: 'vit_large'
+tf_d_model: 256
+tf_d_ffn: 1024
+tf_num_layers: 3
+tf_num_head: 8
+tf_dropout: 0.0
+lr: 1e-4
+front_only: true
+num_keyval: 129
+freeze_encoder: true
+double_image: true
+history_frames: 2
+temporal_pool_mode: mean
+spatial_pool: 2
+num_modes: 1
+dit_dim: 256
+dit_heads: 8
+dit_head_dim: 32
+dit_layers: 8
+diffusion_train_timesteps: 100
+num_inference_steps: 5
+
+stage1_ckpt: null
+skill_bank_path: null
+gate_log_path: null

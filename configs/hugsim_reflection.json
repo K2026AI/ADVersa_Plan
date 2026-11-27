@@ -1,0 +1,11 @@
+{
+  "ttt.lr": 0.000005,
+  "ttt.max_drift_m": 0.25,
+  "ttt.anchor_weight": 1.0,
+  "ttt.progress_floor": 0.9,
+  "online_adaptation.window_size": 80,
+  "online_adaptation.check_interval": 10,
+  "online_adaptation.failure_threshold": 0.4,
+  "online_adaptation.min_reflect_confidence": 0.65,
+  "online_adaptation.max_reflections_per_round": 1
+}

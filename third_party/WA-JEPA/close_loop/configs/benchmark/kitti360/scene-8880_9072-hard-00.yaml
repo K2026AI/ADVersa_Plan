@@ -1,0 +1,31 @@
+mode: hard_00
+plan_list:
+- - -11.0
+  - 17.0
+  - 0.07
+  - -2.44
+  - 2
+  - "2024_07_02_14_25_45"
+  - ConstantPlanner
+  - {}
+iteration: 30000
+sh_degree: 3
+load_HD_map: false
+white_background: false
+data_device: cpu
+data_type: kitti360
+start_euler:
+- 0.0
+- 0.0
+- 0.0
+start_ab:
+- 0.0
+- 0.0
+start_velo: 1
+start_steer: 0
+target: 60
+scene_name: 0000_8880_9072
+affine: false
+quiet: false
+ignore_dynamic: false
+unicycle: false

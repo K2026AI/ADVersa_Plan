@@ -1,0 +1,39 @@
+mode: hard_00
+plan_list:
+- - 3.2
+  - 40.0
+  - -0.3
+  - 3.14
+  - 2.0
+  - "2024_07_02_14_29_47"
+  - ConstantPlanner
+  - {}
+- - 0.3
+  - 20.0
+  - -0.3
+  - 0
+  - 0
+  - "2024_04_22_10_35_34"
+  - ConstantPlanner
+  - {}
+iteration: 30000
+sh_degree: 3
+load_HD_map: false
+white_background: false
+data_device: cpu
+data_type: nuscenes
+start_euler:
+- 0.0
+- 0.0
+- 0.0
+start_ab:
+- 0.0
+- 0.0
+start_velo: 1
+start_steer: 0
+target: 60
+scene_name: scene-0138
+affine: false
+quiet: false
+ignore_dynamic: false
+unicycle: false

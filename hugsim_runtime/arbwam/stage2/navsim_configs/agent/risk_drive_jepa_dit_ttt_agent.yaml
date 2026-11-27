@@ -1,0 +1,101 @@
+# Risk-DiT planner with inference-time self-adaptation (gradient TTT).
+#
+# Two independent adaptations, both gated on the frozen Stage-1 rollout having
+# actually ignited the risk:
+#
+#   ttt.enable              -> gradient test-time adaptation of the Stage-2-owned
+#                              runtime final-planner risk residual, against the
+#                              self-supervised geometric objective in
+#                              engine/ttt_objective.py.  Stage-1's stored weights
+#                              are never written to.
+#   online_adaptation.enable-> Agent3 reflection rewrites the crash-memory text
+#                              for skills whose recent frames failed.
+#
+# Reproducibility: a TTT run is order-dependent BY CONSTRUCTION (weights change
+# mid-evaluation). Always label it adaptive, separate from the static baseline.
+# The full pipeline predeclares JOINT as primary, freezes the shard assignment
+# and sorted-token order, and reports every static/adaptive ablation.
+#
+# Example:
+#   agent=risk_drive_jepa_dit_ttt_agent \
+#   agent.ttt.enable=true agent.ttt.lr=1e-5 agent.ttt.max_drift_m=0.5 \
+#   agent.online_adaptation.enable=true
+_target_: arbwam.stage2.planner.risk_dit_ttt_agent.RiskDriveJEPADiTTTTTAgent
+_convert_: 'all'
+
+trajectory_sampling:
+  _target_: nuplan.planning.simulation.trajectory.trajectory_sampling.TrajectorySampling
+  _convert_: 'all'
+  time_horizon: 4
+  interval_length: 0.5
+checkpoint_path: null
+pretrain_pt_path: null
+image_architecture: 'vit_large'
+tf_d_model: 256
+tf_d_ffn: 1024
+tf_num_layers: 3
+tf_num_head: 8
+tf_dropout: 0.0
+lr: 1e-4
+front_only: true
+num_keyval: 129
+freeze_encoder: true
+double_image: true
+history_frames: 2
+temporal_pool_mode: mean
+spatial_pool: 2
+num_modes: 1
+dit_dim: 256
+dit_heads: 8
+dit_head_dim: 32
+dit_layers: 16
+diffusion_train_timesteps: 100
+num_inference_steps: 5
+
+# ---- Frozen Stage-1 and shared risk memory ----
+stage1_ckpt: null
+skill_bank_path: null
+gate_log_path: null
+rerank_log_path: null
+
+# ---- gradient test-time adaptation ----
+ttt:
+  enable: false
+  lr: 1.0e-5              # deliberately tiny: one frame is not a dataset
+  max_drift_m: 0.5        # trust region on plan displacement after a step
+  clearance_floor: 1.0    # metres required from the imagined risk body
+  progress_floor: 0.85    # must retain this fraction of the null plan's progress
+  clearance_weight: 1.0
+  progress_weight: 0.5
+  anchor_weight: 0.5      # pull back toward the pre-update plan
+  max_grad_norm: 1.0
+  seed: 0
+  grace_steps: 2
+  bottleneck: 32
+
+# ---- online crash-memory evolution ----
+online_adaptation:
+  enable: false
+  memory_path: null       # defaults under arbwam_data/skills/memory/
+  output_dir: null
+  window_size: 300
+  check_interval: 20
+  failure_threshold: 0.30
+  confidence_floor: 0.25
+  risk_peak_floor: 0.15
+  asynchronous: false
+  llm_path: null
+  update_interval_seconds: 30
+  max_reflections_per_round: 3
+  safe_verify_samples: 10
+  min_reflect_confidence: 0.5
+  max_memory_entries: 1024
+
+ttt_log_path: null
+ttt_snapshot_dir: null
+
+# Recalibrate after 8B Stage1 training: risk rise has no fixed absolute scale.
+# Do not infer the rise threshold from the sign of the raw risk curve.
+# Run: python -m arbwam.stage2.engine.calibrate_gate --from-log <dir>
+# then pass the result as ++agent.gate_min_rise=<value>.
+gate_min_rise: 3.2
