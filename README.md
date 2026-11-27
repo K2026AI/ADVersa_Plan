@@ -231,8 +231,6 @@ ADVersa_Plan/
         └── <sid>/{camera_poses.txt,trajectory_tum.txt,intrinsic.txt}
 ```
 
-The asset bundle contains **799 initial memory entries**, **6,652 structured accident annotations**, and **1,684 ego-collision trajectory sequences**. 
-
 
 ## Acknowledgements
 
