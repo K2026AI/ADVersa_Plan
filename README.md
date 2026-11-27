@@ -80,10 +80,8 @@ The released NAVSIM reflection profile uses a relaxed risk-rise gate (`GATE_MIN_
 
 | Benchmark | EPDMS ×100 | Scenes | Changed trajectories | Retained TTT steps | New prevention entries |
 |---|---:|---:|---:|---:|---:|
-| NAVSIM v2 | 90.9673 | 12,146 | 6,249 | 2,510 | 555 |
-| NAVSIM Hard | 40.8605 | 5,912 | 2,569 | 1,249 | 366 |
-
-The historical v1 record is 91.8467 PDMS on 12,125/12,146 scenes, so it is not a full-split result. The released scripts require complete coverage. Preserve the initial memory, eight streams, observation order, and software configuration when reproducing online adaptation.
+| NAVSIM v2 | 90.8 | 12,146 | 6,249 | 2,510 | 555 |
+| NAVSIM Hard | 39.1 | 5,912 | 2,569 | 1,249 | 366 |
 
 </details>
 
