@@ -12,7 +12,10 @@ export WAJEPA_ROOT="${WAJEPA_ROOT:-${WS_ROOT}/third_party/WA-JEPA}"
 export NAVSIM_ROOT="${NAVSIM_ROOT:-${WS_ROOT}/third_party/navsim_v2}"
 export VJEPA_ROOT="${VJEPA_ROOT:-${WS_ROOT}/third_party/vjepa_v2}"
 export RCP_ARBWAM_ROOT="${RCP_ARBWAM_ROOT:-${WS_ROOT}/hugsim_runtime}"
-export WM_CHECKPOINT="${WM_CHECKPOINT:-${WS_ROOT}/weights/planner_r27.ckpt}"
+if [[ -z "${WM_CHECKPOINT:-}" ]]; then
+  WM_CHECKPOINT="$("${WM_PYTHON}" "${RCP_DIR}/../tools/asset_paths.py" --root "${WS_ROOT}")"
+fi
+export WM_CHECKPOINT
 export RCP_PRETRAIN_PT="${RCP_PRETRAIN_PT:-${WM_CHECKPOINT}}"
 export RCP_STAGE1_CKPT="${RCP_STAGE1_CKPT:-${WS_ROOT}/weights/cmvp.pt}"
 export RCP_SKILL_BANK_PATH="${RCP_SKILL_BANK_PATH:-${WS_ROOT}/assets/crash_memory/risk_memory_r2.json}"

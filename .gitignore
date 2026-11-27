@@ -20,4 +20,7 @@ validation/
 .venv*/
 *.log
 .DS_Store
+/.msc
+/.mdl
+/.mv
 

@@ -4,7 +4,10 @@ export ADVERSA_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 export DATA_ROOT="${DATA_ROOT:-$ADVERSA_ROOT/public}"
 export WS_ROOT="$ADVERSA_ROOT"
 export ARBWAM_EVAL_SRC="${ARBWAM_EVAL_SRC:-$ADVERSA_ROOT/src}"
-export PLANNER_CKPT="${PLANNER_CKPT:-$ADVERSA_ROOT/weights/planner_r27.ckpt}"
+if [[ -z "${PLANNER_CKPT:-}" ]]; then
+  PLANNER_CKPT="$("${PYTHON:-python}" "$ADVERSA_ROOT/tools/asset_paths.py")"
+fi
+export PLANNER_CKPT
 export STAGE1_CKPT="${STAGE1_CKPT:-$ADVERSA_ROOT/weights/cmvp.pt}"
 export SKILL_BANK_PATH="${SKILL_BANK_PATH:-$ADVERSA_ROOT/assets/crash_memory/risk_memory_r2.json}"
 export ARBWAM_QWEN_PATH="${ARBWAM_QWEN_PATH:-$DATA_ROOT/LLL_DATA/Qwen8b}"

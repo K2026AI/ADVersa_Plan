@@ -10,14 +10,14 @@ This release provides inference and evaluation on **NAVSIM v1, NAVSIM v2, NAVSIM
 
 | Mode | Behavior | Required model assets |
 |---|---|---|
-| **Null** | Uses the planner's learned null-risk condition without reflection or online adaptation | `planner_r27.ckpt` only |
+| **Null** | Uses the planner's learned null-risk condition without reflection or online adaptation | Planner checkpoint only |
 | **Reflection** | Enables risk imagination/injection, reflection, gradient TTT, and online prevention-memory updates | Planner, CMVP, driving backbone, initial Crash Memory, annotation corpus, and public Qwen3-VL-8B-Instruct |
 
 Null does not load CMVP, Qwen, Crash Memory, or the accident annotation corpus. Both modes require the selected benchmark's public data and scoring dependencies. The complete planner checkpoint already contains its visual encoder; a separate planner pretraining checkpoint is unnecessary.
 
 ## Repository and model bundles
 
-**GitHub contains code and directory placeholders only.** The `weights/` and `assets/` payloads are distributed separately through ModelScope. **The ModelScope download link is pending publication**; this README will be updated when the model bundle is available. A code-only clone cannot perform inference until the required weights are restored.
+**GitHub contains code and directory placeholders only.** The `weights/` and `assets/` payloads are hosted separately in [wwwlileilei/ADVersaPlan on ModelScope](https://modelscope.cn/models/wwwlileilei/ADVersaPlan/files). Upload is performed separately by the maintainer; the following download commands require the bundle to be present. A code-only clone cannot perform inference until the required weights are restored.
 
 Clone the code:
 
@@ -26,7 +26,15 @@ git clone https://github.com/670160532lileilei-wq/ADVersa_Plan.git
 cd ADVersa_Plan
 ```
 
-Extract the separate model and asset bundles into the repository root, preserving these names:
+Download the bundle into the repository root and restore its assets:
+
+```bash
+pip install modelscope==1.30.0
+modelscope download --model wwwlileilei/ADVersaPlan --local_dir . --include 'weights/*' 'assets/assets.zip'
+python tools/extract_assets.py
+```
+
+The extractor checks all asset hashes and handles the server directory prefix inside the original ZIP. It restores the following layout:
 
 ```text
 ADVersa_Plan/
@@ -44,7 +52,7 @@ ADVersa_Plan/
 ├── hugsim/                     # simulator client and controller
 ├── third_party/                # bundled, pinned runtime dependencies
 ├── weights/
-│   ├── planner_r27.ckpt
+│   ├── planner_r50.ckpt         # filename may change; see selection rules below
 │   ├── cmvp.pt
 │   └── vjepa2_vitl_driving.pt
 └── assets/
@@ -60,7 +68,9 @@ ADVersa_Plan/
 
 Git does not store empty directories, so each placeholder contains a `.gitkeep` file. The `.gitignore` prevents downloaded weights and asset payloads from entering Git history.
 
-The model bundle contains the 16-layer r27 planner, CMVP, and the driving V-JEPA backbone. Inference exports preserve the model tensors and omit offline optimizer/scheduler state. CMVP retains the language-model state present in its checkpoint and still requires the public Qwen repository for initialization, tokenizer, and generation head.
+The model bundle contains the validated 16-layer planner, CMVP, and the driving V-JEPA backbone. `planner_r50.ckpt` is the original r27 release checkpoint renamed by the maintainer; its SHA256 is unchanged. The filename does not select a model architecture or change inference behavior. Inference exports preserve the model tensors and omit offline optimizer/scheduler state. CMVP retains the language-model state present in its checkpoint and still requires the public Qwen repository for initialization, tokenizer, and generation head.
+
+All NAVSIM and HUGSIM entrypoints and the asset checker use the same planner selection rules: an explicit `PLANNER_CKPT` takes precedence; otherwise use `weights/planner.ckpt` if present, or the single `*.ckpt` file in `weights/`. Multiple candidates require an explicit choice; version numbers are never used to pick a checkpoint. Any filename or external location can be selected with `export PLANNER_CKPT=/absolute/path/to/checkpoint.ckpt`. The checksum inventory uses `weights/planner.ckpt` as the logical planner entry and verifies the selected file's content.
 
 Check the downloaded bundle before running:
 
@@ -71,6 +81,18 @@ python tools/check_assets.py all --sha256
 ```
 
 The final command checks every model/asset file against the published checksum inventory; it reads approximately 19 GB. Pose files are supporting release data and are not needed for planner inference.
+
+### Maintainer upload
+
+From the repository root, upload the existing `assets/assets.zip` and all non-hidden files under `weights/`, preserving their relative paths and filenames:
+
+```bash
+pip install modelscope==1.30.0
+python tools/upload_modelscope.py --dry-run
+python tools/upload_modelscope.py
+```
+
+The script defaults to `wwwlileilei/ADVersaPlan` on the `master` branch. It prompts for the access token without displaying it, or reads `MODELSCOPE_API_TOKEN`; tokens are never embedded in this repository. The ModelScope SDK may cache login credentials locally. Files are uploaded individually with retries, and their remote sizes and SHA256 hashes are checked. Rerunning skips complete files with matching hashes; an interrupted individual file may need to upload again. The script uploads the original ZIP without modifying it and excludes `.gitkeep`. It does not upload source code or public Qwen/NAVSIM datasets.
 
 ## Planner environment
 
@@ -282,6 +304,6 @@ For adaptive reproduction, preserve the checkpoint, public Qwen files, initial b
 
 ## Attribution and licenses
 
-The bundled runtime builds on [NAVSIM](https://github.com/autonomousvision/navsim), Drive-JEPA, [V-JEPA 2](https://github.com/facebookresearch/vjepa2), [nuPlan](https://github.com/motional/nuplan-devkit), [HUGSIM](https://github.com/hyzhou404/HUGSIM), WA-JEPA, and [trajdata](https://github.com/NVlabs/trajdata). Original third-party license and notice files remain with their sources. Native operator dependencies retain their own licenses. Third-party sources may contain upstream training interfaces; ADVersa-Plan offline training entrypoints are not provided.
+The bundled runtime builds on [NAVSIM](https://github.com/autonomousvision/navsim), Drive-JEPA, [V-JEPA 2](https://github.com/facebookresearch/vjepa2), [nuPlan](https://github.com/motional/nuplan-devkit), [HUGSIM](https://github.com/hyzhou404/HUGSIM), WA-JEPA, and [trajdata](https://github.com/NVlabs/trajdata). HUGSIM uses trajdata for scene/state loading and vector-map access; the supplied crash trajectories and Crash Memory are project assets with the provenance described above. Original third-party license and notice files remain with their sources. Native operator dependencies retain their own licenses. Third-party sources may contain upstream training interfaces; ADVersa-Plan offline training entrypoints are not provided.
 
 Qwen, MM-AU, HUGSIM assets, and VGGT-Omega remain subject to their respective upstream terms. A project-specific code/weight/data license has not yet been declared; public repository visibility does not replace an explicit license grant.
