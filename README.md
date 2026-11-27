@@ -76,8 +76,6 @@ Selected comparisons from Table 2. `S.` is the stage score; **EPDMS combines S1 
 <details>
 <summary>Released online configuration and reproduction records</summary>
 
-The released NAVSIM reflection profile uses a relaxed risk-rise gate. Its recorded results are separate from the paper tables:
-
 | Benchmark | EPDMS ×100 | Scenes | Changed trajectories | Retained TTT steps | New prevention entries |
 |---|---:|---:|---:|---:|---:|
 | NAVSIM v2 | 90.8 | 12,146 | 6,249 | 2,510 | 555 |
