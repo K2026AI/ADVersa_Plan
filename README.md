@@ -78,7 +78,7 @@ Selected comparisons from Table 2. `S.` is the stage score; **EPDMS combines S1 
 
 ## Model Zoo
 
-Download project assets from [ModelScope](https://modelscope.cn/models/wwwlileilei/ADVersaPlan/files). GitHub stores code and asset-directory placeholders only.
+Download project assets from [ModelScope](https://modelscope.cn/models/wwwlileilei/ADVersaPlan/files).
 
 | File | Role | Approx. size |
 |---|---|---:|
