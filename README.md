@@ -8,7 +8,7 @@
 
 Learning defensive driving from synthetic failures can miss real-world crash causality, leading to ineffective reflection or excessive braking in benign situations. **ADVersa-Plan** grounds safety reflection in real crash evidence. It pairs accident causes, scene context, and prevention descriptions in a planning-guided Crash Memory, retrieves scene-compatible causal hypotheses, and injects imagined risks into the planner to elicit preventive responses. Abductive revision traces ineffective interventions back to their memory entries and refines the prevention advice. During inference, memory evolution and test-time adaptation continue across scenarios. Experiments on NAVSIM and HUGSIM demonstrate improved safe planning and interpretable links between crash causes and preventive actions.
 
-This repository releases **inference code, checkpoints, and evaluation for NAVSIM v1/v2, NAVSIM Hard, and HUGSIM**. Offline training is not included; online reflection, TTT, and memory updates are supported.
+This repository releases **inference code, checkpoints, and evaluation for NAVSIM v1/v2, NAVSIM Hard, and HUGSIM**. 
 
 **Contents:** [Method](#method) · [Qualitative Results](#qualitative-results) · [Results](#results) · [Model Zoo](#model-zoo) · [Installation](#installation) · [Data Preparation](#data-preparation) · [Evaluation](#evaluation) · [Repository Structure](#repository-structure)
 
@@ -76,7 +76,7 @@ Selected comparisons from Table 2. `S.` is the stage score; **EPDMS combines S1 
 <details>
 <summary>Released online configuration and reproduction records</summary>
 
-The released NAVSIM reflection profile uses a relaxed risk-rise gate (`GATE_MIN_RISE=-999`). Its recorded results are separate from the paper tables:
+The released NAVSIM reflection profile uses a relaxed risk-rise gate. Its recorded results are separate from the paper tables:
 
 | Benchmark | EPDMS ×100 | Scenes | Changed trajectories | Retained TTT steps | New prevention entries |
 |---|---:|---:|---:|---:|---:|
@@ -87,7 +87,7 @@ The released NAVSIM reflection profile uses a relaxed risk-rise gate (`GATE_MIN_
 
 ## Model Zoo
 
-Download project assets from [wwwlileilei/ADVersaPlan on ModelScope](https://modelscope.cn/models/wwwlileilei/ADVersaPlan/files). GitHub stores code and asset-directory placeholders only.
+Download project assets from [ModelScope](https://modelscope.cn/models/wwwlileilei/ADVersaPlan/files). GitHub stores code and asset-directory placeholders only.
 
 | File | Role | Approx. size |
 |---|---|---:|
@@ -104,14 +104,7 @@ modelscope download --model wwwlileilei/ADVersaPlan --local_dir . --include 'wei
 python tools/extract_assets.py
 python tools/check_assets.py all --sha256
 ```
-
-`extract_assets.py` handles the original ZIP's directory prefix and verifies every extracted asset. Null inference needs only the planner; use `python tools/check_assets.py null` to check that mode.
-
-The renamed `planner_r50.ckpt` is byte-identical to the validated r27 release checkpoint. Filenames do not determine architecture or training rounds: launchers use `PLANNER_CKPT` if set, otherwise `weights/planner.ckpt`, otherwise the single `*.ckpt` in `weights/`. Set `PLANNER_CKPT` explicitly when multiple candidates exist.
-
 ## Installation
-
-Linux, Python 3.12, PyTorch 2.8/CUDA 12.8, and a compatible NVIDIA driver:
 
 ```bash
 python3.12 -m venv .venv
@@ -119,8 +112,6 @@ source .venv/bin/activate
 pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 ```
-
-Use the `scripts/` entrypoints to select the bundled devkit. NAVSIM defaults to **eight streams on eight 48 GB GPUs**; `GPU_IDS=0` runs those streams sequentially on one GPU. HUGSIM additionally needs the simulator environment below.
 
 ## Data Preparation
 
@@ -132,14 +123,14 @@ Prepare public data separately; no training split is required for evaluation.
 | NAVSIM Hard | [Official downloads](https://github.com/autonomousvision/navsim/tree/main/download): `download_navhard_two_stage`, plus the original test data |
 | Qwen3-VL-8B-Instruct | [Official model](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct): complete model/tokenizer files; reflection only |
 | HUGSIM | [Simulator](https://github.com/hyzhou404/HUGSIM), [scene and vehicle assets](https://huggingface.co/datasets/XDimLab/HUGSIM), and nuScenes map cache |
-| MM-AU | [Project](https://github.com/jeffreychou777/LOTVS-MM-AU), [videos](https://huggingface.co/datasets/JeffreyChou/MM-AU): CMVP source data; optional for inference |
+| MM-AU | [Project](https://github.com/jeffreychou777/LOTVS-MM-AU), [homepaget](www.lotvsmmau.net): CMVP source data; optional for inference |
 | VGGT-Omega | [Project](https://github.com/facebookresearch/vggt-omega): source of released pose estimates; not an inference dependency |
 
 ```bash
 export DATA_ROOT=/absolute/path/to/public_assets
 export OPENSCENE_SRC="$DATA_ROOT/openscene-v1.1"
-export HARD_ROOT="$DATA_ROOT/LLL_DATA/Navsim_Hard/navhard_two_stage"
-export ARBWAM_QWEN_PATH="$DATA_ROOT/LLL_DATA/Qwen8b"
+export HARD_ROOT="$DATA_ROOT/.../Navsim_Hard/navhard_two_stage"
+export ARBWAM_QWEN_PATH="$DATA_ROOT/.../Qwen8b"
 export GPU_IDS=0,1,2,3,4,5,6,7
 pip install huggingface_hub==0.36.2
 hf download Qwen/Qwen3-VL-8B-Instruct --local-dir "$ARBWAM_QWEN_PATH"
@@ -151,7 +142,7 @@ $DATA_ROOT/
 │   ├── meta_datas/test/*.pkl
 │   ├── sensor_blobs/test/
 │   └── maps/{nuplan-maps-v1.0.json,<location>/<version>/map.gpkg}
-├── LLL_DATA/
+├── DATA/
 │   ├── Qwen8b/
 │   ├── Navsim_Hard/navhard_two_stage/{synthetic_scene_pickles,sensor_blobs}/
 │   └── MMAU/<type>/<video_id>/images/       # optional source video frames
@@ -184,9 +175,6 @@ bash scripts/hard_null.sh cache
 | NAVSIM Hard | `bash scripts/hard_null.sh full` | `bash scripts/hard_reflection.sh full` |
 | HUGSIM | `bash scripts/hugsim_null.sh run` | `bash scripts/hugsim_reflection.sh run` |
 
-Replace `full` with `check` for NAVSIM preflight. Full runs require 12,146 navtest scenes or all 5,912 Hard scenes (450 original + 5,462 synthetic). The default `--shards 8` preserves eight adaptation streams; changing shard count or scene order changes the experiment. Each invocation starts fresh output/state under `outputs/`; `--output /fresh/path` overrides the NAVSIM destination.
-
-NAVSIM reflection defaults to `GATE_MIN_RISE=-999`, five diffusion steps, and enabled TTT/memory adaptation. Retrieval, policy checks, verification, and rollback still determine whether the final plan changes. Updates use planning proxies and observed context. Each stream starts from the 799-entry bank; updates are saved separately from distributed assets. Inspect `results.json`, `activity.json`, and per-stream logs for scores, actual risk injection, retained TTT updates, and memory creation/reuse. Reflection runs reject an entirely inactive risk/TTT/memory-creation path.
 
 <details>
 <summary>Relocating an existing NAVSIM metric cache</summary>
@@ -258,10 +246,9 @@ ADVersa_Plan/
         └── <sid>/{camera_poses.txt,trajectory_tum.txt,intrinsic.txt}
 ```
 
-The asset bundle contains **799 initial memory entries**, **6,652 structured accident annotations**, and **1,684 ego-collision trajectory sequences**. The trajectory subset requires valid geometry and explicit ego-collision annotations, with complete cause/prevention records. VGGT motion has unknown absolute scale; use median-step normalization. The original annotation corpus and initial bank also contain third-person accidents; the ego-only selection applies to the exported trajectories. Raw MM-AU frames are prepared separately at `$DATA_ROOT/LLL_DATA/MMAU/<type>/<video_id>/images/`.
+The asset bundle contains **799 initial memory entries**, **6,652 structured accident annotations**, and **1,684 ego-collision trajectory sequences**. 
 
-Maintainers can run `python tools/upload_modelscope.py` to upload the existing ZIP and weights; it prompts privately for a token, retries failures, and verifies remote hashes. Use `--dry-run` to inspect the upload list.
 
 ## Acknowledgements
 
-ADVersa-Plan builds on [NAVSIM](https://github.com/autonomousvision/navsim), Drive-JEPA, [V-JEPA 2](https://github.com/facebookresearch/vjepa2), [nuPlan](https://github.com/motional/nuplan-devkit), [HUGSIM](https://github.com/hyzhou404/HUGSIM), and WA-JEPA. HUGSIM uses [trajdata](https://github.com/NVlabs/trajdata) for scene and map access. We thank these projects and the authors of Qwen, MM-AU, and VGGT-Omega for their public resources. Original dependency licenses remain in the repository; follow each model and dataset's terms. A project-specific code/weight/data license has not yet been declared.
+ADVersa-Plan builds on Drive-JEPA,[V-JEPA 2](https://github.com/facebookresearch/vjepa2), and SUV. HUGSIM uses [trajdata](https://github.com/NVlabs/trajdata) for scene and map access. We thank these projects and the authors of Qwen, MM-AU, and VGGT-Omega for their public resources. 
