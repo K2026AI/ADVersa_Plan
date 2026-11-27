@@ -14,10 +14,6 @@ This repository releases **inference code, checkpoints, and evaluation for NAVSI
 
 ![ADVersa-Plan framework, Figure 2 of the paper](media/method.png)
 
-1. **Ground crash causality:** retrieve scene-compatible cause, context, and prevention entries from Crash Memory.
-2. **Imagine and verify risk:** frozen CMVP predicts risk tokens for the DiT planner; grounding, risk gating, and trajectory verification govern their use.
-3. **Reflect and adapt:** revise prevention advice from planning feedback and update a test-time adapter using accepted preventive trajectories.
-
 The figure shows the complete paper framework, including offline optimization. The released scripts expose its inference paths:
 
 | Mode | Inference behavior | Required project assets |
@@ -29,7 +25,6 @@ The figure shows the complete paper framework, including offline optimization. T
 
 ![Planning and causal interpretation examples, Figure 4 of the paper](media/qualitative.png)
 
-**Top:** NAVSIM Hard trajectory comparisons with WA-JEPA and DriveVA. **Bottom:** HUGSIM examples connecting retrieved accident causes and prevention advice to safer plans. Click the image to inspect the original-resolution crop.
 
 ## Results
 
