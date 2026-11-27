@@ -28,8 +28,6 @@ The figure shows the complete paper framework, including offline optimization. T
 
 ## Results
 
-The following values are from **Tables 1–2 of the paper**. Metrics are reported on a 0–100 scale; higher is better. `1C` denotes one front camera.
-
 ### NAVSIM v2 — navtest
 
 Selected comparisons from Table 1; the complete table is available below.
