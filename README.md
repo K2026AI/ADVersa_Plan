@@ -111,11 +111,11 @@ Prepare public data separately; no training split is required for evaluation.
 | Resource | Download / preparation |
 |---|---|
 | NAVSIM v1/v2 and maps | [Official instructions](https://github.com/autonomousvision/navsim/blob/main/docs/install.md): test logs, sensor blobs, and nuPlan maps |
-| NAVSIM Hard | [Official downloads](https://github.com/autonomousvision/navsim/tree/main/download): `download_navhard_two_stage`, plus the original test data |
+| NAVSIM Hard | [Official downloads](https://github.com/autonomousvision/navsim/tree/main/download): `download_navhard_two_stage` |
 | Qwen3-VL-8B-Instruct | [Official model](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct): complete model/tokenizer files; reflection only |
 | HUGSIM | [Simulator](https://github.com/hyzhou404/HUGSIM), [scene and vehicle assets](https://huggingface.co/datasets/XDimLab/HUGSIM), and nuScenes map cache |
 | MM-AU | [Project](https://github.com/jeffreychou777/LOTVS-MM-AU), [homepaget](www.lotvsmmau.net): CMVP source data; optional for inference |
-| VGGT-Omega | [Project](https://github.com/facebookresearch/vggt-omega): source of released pose estimates; not an inference dependency |
+| VGGT-Omega | [Project](https://github.com/facebookresearch/vggt-omega): source of released pose estimates |
 
 ```bash
 export DATA_ROOT=/absolute/path/to/public_assets
