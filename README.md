@@ -14,11 +14,10 @@ This repository releases **inference code, checkpoints, and evaluation for NAVSI
 
 ![ADVersa-Plan framework, Figure 2 of the paper](media/method.png)
 
-The figure shows the complete paper framework, including offline optimization. The released scripts expose its inference paths:
+The figure shows the complete paper framework, including offline optimization. The released scripts expose its reflection inference profile:
 
 | Mode | Inference behavior | Required project assets |
 |---|---|---|
-| **Null** | Direct planning with the learned null-risk condition | Planner checkpoint only |
 | **Reflection** | Risk imagination/injection, reflection, TTT, and memory updates | Planner, CMVP, driving backbone, initial Crash Memory, annotations, and public Qwen3-VL-8B-Instruct |
 
 ## Qualitative Results
@@ -152,19 +151,10 @@ Expose upstream `navsim_logs` as `meta_datas` if needed. Path overrides are illu
 Build the matching metric caches once, or point `METRIC_CACHE` to an existing compatible cache:
 
 ```bash
-bash scripts/v1_null.sh cache
-bash scripts/v2_null.sh cache
-bash scripts/hard_null.sh cache
+bash scripts/v1_reflection.sh cache
+bash scripts/v2_reflection.sh cache
+bash scripts/hard_reflection.sh cache
 ```
-
-<!--
-| Benchmark | Null | Reflection + TTT + memory updates |
-|---|---|---|
-| NAVSIM v1 | `bash scripts/v1_null.sh full` | `bash scripts/v1_reflection.sh full` |
-| NAVSIM v2 | `bash scripts/v2_null.sh full` | `bash scripts/v2_reflection.sh full` |
-| NAVSIM Hard | `bash scripts/hard_null.sh full` | `bash scripts/hard_reflection.sh full` |
-| HUGSIM | `bash scripts/hugsim_null.sh run` | `bash scripts/hugsim_reflection.sh run` |
--->
 
 | Benchmark | Reflection + TTT + Memory Updates |
 |---|---|
@@ -221,7 +211,7 @@ ADVersa_Plan/
 ├── media/                       # figures and tables extracted from the paper
 ├── requirements.txt
 ├── configs/                     # paths, reflection settings, asset checksums
-├── scripts/                     # eight benchmark/mode entrypoints
+├── scripts/                     # four reflection benchmark entrypoints
 ├── tools/                       # evaluation, download checks, extraction, upload
 ├── src/arbwam/                  # NAVSIM inference runtime
 ├── hugsim_runtime/arbwam/       # HUGSIM planner runtime
