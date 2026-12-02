@@ -157,12 +157,21 @@ bash scripts/v2_null.sh cache
 bash scripts/hard_null.sh cache
 ```
 
+<!--
 | Benchmark | Null | Reflection + TTT + memory updates |
 |---|---|---|
 | NAVSIM v1 | `bash scripts/v1_null.sh full` | `bash scripts/v1_reflection.sh full` |
 | NAVSIM v2 | `bash scripts/v2_null.sh full` | `bash scripts/v2_reflection.sh full` |
 | NAVSIM Hard | `bash scripts/hard_null.sh full` | `bash scripts/hard_reflection.sh full` |
 | HUGSIM | `bash scripts/hugsim_null.sh run` | `bash scripts/hugsim_reflection.sh run` |
+-->
+
+| Benchmark | Reflection + TTT + Memory Updates |
+|---|---|
+| NAVSIM v1 | `bash scripts/v1_reflection.sh full` |
+| NAVSIM v2 | `bash scripts/v2_reflection.sh full` |
+| NAVSIM Hard | `bash scripts/hard_reflection.sh full` |
+| HUGSIM | `bash scripts/hugsim_reflection.sh run` |
 
 
 <details>
