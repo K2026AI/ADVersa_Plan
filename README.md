@@ -234,3 +234,5 @@ ADVersa_Plan/
 ## Acknowledgements
 
 ADVersa-Plan builds on Drive-JEPA,[V-JEPA 2](https://github.com/facebookresearch/vjepa2), and SUV. HUGSIM uses [trajdata](https://github.com/NVlabs/trajdata) for scene and map access. We thank these projects and the authors of Qwen, MM-AU, and VGGT-Omega for their public resources. 
+
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
